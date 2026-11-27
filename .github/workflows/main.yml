@@ -3,7 +3,7 @@ name: Compile 3475-Kernel
 on:
   push:
     branches:
-    - los-15.1-(maybe)
+    - cm-14.1
   workflow_dispatch:
 
 env:
