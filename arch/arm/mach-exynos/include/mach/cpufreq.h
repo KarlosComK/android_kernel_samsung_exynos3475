@@ -157,7 +157,7 @@ static inline int exynos_cpufreq_smpl_warn_notify_call_chain(void)
 #define COLD_VOLT_OFFSET	37500
 #define ENABLE_MIN_COLD		1
 #define MIN_COLD_VOLTAGE	950000
-#define LIMIT_COLD_VOLTAGE	1200000
+#define LIMIT_COLD_VOLTAGE	1300000
 #define NR_CA7			4
 #define NR_CA15			0
 #endif
