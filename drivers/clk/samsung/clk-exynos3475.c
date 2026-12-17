@@ -301,6 +301,7 @@ struct samsung_pll_rate_table table_bus[] = {
 
 struct samsung_pll_rate_table table_g3d[] = {
 	/* rate            p,      m,      s,     k */
+	{ 700000000U,     13,    350,      0,     0 }, /* OC 700MHz */
 	{ 667000000U,     12,    308,      0,     0 }, /* L0 */
 	{ 600000000U,     13,    300,      0,     0 }, /* L1 */
 	{ 533000000U,     14,    287,      0,     0 }, /* L2 */

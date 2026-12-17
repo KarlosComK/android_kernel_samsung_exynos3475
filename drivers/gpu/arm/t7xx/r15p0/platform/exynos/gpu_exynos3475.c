@@ -51,6 +51,7 @@ void __iomem *g3d1_outstanding_regs;
 /*  clk,vol,abb,min,max,down stay, time, pm_qos mem,
 	pm_qos int, pm_qos cpu_kfc_min, pm_qos cpu_egl_max */
 static gpu_dvfs_info gpu_dvfs_table_default[] = {
+	{700, 1250000, 0,  99, 100, 1, 0, 666000, 275000,  897000, 1500000},
 	{667, 1168750, 0,  99, 100, 1, 0, 666000, 275000,  897000, 1500000},
 	{533, 1062500, 0,  98,  99, 1, 0, 559000, 275000,  897000, 1500000},
 	{350,  900000, 0,  90,  98, 1, 0, 413000, 275000,  507000, 1500000},
@@ -63,8 +64,8 @@ static int mif_min_table[] = {
 };
 
 static gpu_attribute gpu_config_attributes[] = {
-	{GPU_MAX_CLOCK, 667},
-	{GPU_MAX_CLOCK_LIMIT, 667},
+	{GPU_MAX_CLOCK, 700},
+	{GPU_MAX_CLOCK_LIMIT, 700},
 	{GPU_MIN_CLOCK, 160},
 	{GPU_DVFS_START_CLOCK, 160},
 	{GPU_DVFS_BL_CONFIG_CLOCK, 160},
@@ -115,7 +116,7 @@ static gpu_attribute gpu_config_attributes[] = {
 	{GPU_PERF_GATHERING, 0},
 	{GPU_PMQOS_INT_DISABLE, 0},
 	{GPU_PMQOS_MIF_MAX_CLOCK, 666000},
-	{GPU_PMQOS_MIF_MAX_CLOCK_BASE, 667},
+	{GPU_PMQOS_MIF_MAX_CLOCK_BASE, 700},
 #ifdef CONFIG_EXYNOS_CL_DVFS_G3D
 	{GPU_CL_DVFS_START_BASE, 600},
 #endif
