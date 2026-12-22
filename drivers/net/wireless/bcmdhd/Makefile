@@ -105,8 +105,8 @@ ifeq ($(CONFIG_BROADCOM_WIFI_RESERVED_MEM),y)
   DHDCFLAGS += -DSTATIC_WL_PRIV_STRUCT
 endif
 
-# Ioctl timeout 5000ms
-DHDCFLAGS += -DIOCTL_RESP_TIMEOUT=5000
+# Ioctl timeout 10000ms
+DHDCFLAGS += -DIOCTL_RESP_TIMEOUT=10000
 
 # DPC priority
 DHDCFLAGS += -DCUSTOM_DPC_PRIO_SETTING=98
@@ -156,23 +156,6 @@ DHDCFLAGS += -DSUPPORT_TRIGGER_HANG_EVENT
 # Random mac scan
 DHDCFLAGS += -DSUPPORT_RANDOM_MAC_SCAN
 
-# Android Version Check from Platform source
-CANDIDATE_VERSION_PATH := ./../../build/core ../../../../../../build/core out
-FOUND_VERSION_PATH := $(foreach dir,$(CANDIDATE_VERSION_PATH), $(wildcard $(dir)/version_defaults.mk))
-FOUND_VERSION_PATH := $(word 1, $(FOUND_VERSION_PATH))
-ifeq ($(FOUND_VERSION_PATH),)
-$(warning Not found Android version file. Set as Legacy mode)
-DHDCFLAGS += -DDHD_LEGACY_FILE_PATH
-else
-# Extract version string and get major number
-ANDROID_PLATFORM_VERSION := $(shell grep "PLATFORM_VERSION := " $(FOUND_VERSION_PATH) | cut -d "=" -f 2 | cut -d "." -f 1 | sed 's/ //g')
-$(warning WiFi - Android Platform Version - $(ANDROID_PLATFORM_VERSION))
-# If Android version lower than 7(Nougat) => Use Legacy File path
-ifeq ($(shell expr $(ANDROID_PLATFORM_VERSION) \< 7),1)
-DHDCFLAGS += -DDHD_LEGACY_FILE_PATH
-$(warning WiFi will be using Legacy file path)
-endif
-endif
 ##############################
 # Android Platform Definition
 ##############################
@@ -240,6 +223,7 @@ ifneq ($(CONFIG_BCM4354),)
   DHDCFLAGS += -DSUPPORT_2G_VHT
   DHDCFLAGS += -DSUPPORT_WL_TXPOWER
   DHDCFLAGS += -DTEST_TX_POWER_CONTROL
+  DHDCFLAGS += -fno-pic
 ifeq ($(CONFIG_BCM4354),y)
   DHDCFLAGS += -DENABLE_INSMOD_NO_FW_LOAD
   DHDCFLAGS += -DUSE_LATE_INITCALL_SYNC

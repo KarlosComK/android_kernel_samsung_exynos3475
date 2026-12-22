@@ -20,8 +20,8 @@
 	model_info-chip = <3475>;
 	model_info-platform = "android";
 	model_info-subtype = "samsung";
-	model_info-hw_rev = <0>;
-	model_info-hw_rev_end = <255>;
+	model_info-hw_rev = <3>;
+	model_info-hw_rev_end = <3>;
 	compatible = "samsung,UNIVERSAL3475", "samsung,exynos3475";
 
 	hsi2c@13870000 {
@@ -81,6 +81,13 @@
 		};
 	};
 
+	hsi2c@13880000 {
+		samsung,i2c-max-bus-freq = <100000>;	
+		touchkey@20 {		
+			coreriver,fw_name = "coreriver/tc305k_j1x.fw";			
+		};
+	};
+	
 	bluetooth {
 		compatible = "broadcom,bcm43xx";
 		gpios = <&gpd2 0 1	/*BT_EN*/
@@ -163,11 +170,5 @@
 			cm36672p,led_current = <1>;
 			cm36672p,default_trim = <0>;
 		};
-	};
-
-	dc_motor {
-		compatible = "dc_motor";
-		gpios = <&gpd0 6 0x0>;
-		dc_motor,max_timeout = <10000>;
 	};
 };

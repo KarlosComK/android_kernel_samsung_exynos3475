@@ -16,11 +16,13 @@
 	pinctrl-0 = <&initial0>;
 	pinctrl-1 = <&sleep0>;
 	initial0: initial-state {
+		PIN_OUT_SET(gpa0-5, 0, LV1);	/* MOT_LDO_EN */
 		PIN_IN(gpa1-0, NONE, LV1);	/* ACC_INT_N */
 		PIN_IN(gpq0-0, DOWN, LV1);	/* NC */
 	};
 	sleep0: sleep-state {
 		PIN_SLP(gpa0-4, INPUT, DOWN);	/* GPIO_CAM_AVDD_EN */
+		PIN_SLP(gpa0-5, INPUT, DOWN);	/* MOT_LDO_EN */
 	};
 };
 
@@ -98,7 +100,6 @@
 		PIN_IN(gpc0-1, DOWN, LV1);	/* LCD_ESD_DET */
 
 		PIN_OUT_SET(gpd0-0, 1, LV1);	/* IF_PMIC_RST */
-		PIN_OUT_SET(gpd0-6, 0, LV1);	/* MOT_LDO_EN */
 
 		PIN_IN(gpd1-2, DOWN, LV1);	/* FG_ERR */
 
@@ -133,11 +134,11 @@
 		PIN_SLP(gpd0-3, OUT0, NONE);	/* GPS_EN */
 		PIN_SLP(gpd0-4, INPUT, DOWN);	/* VTCAM_RST_N */
 		PIN_SLP(gpd0-5, OUT0, NONE);	/* LCD_LDO_EN */
-		PIN_SLP(gpd0-6, INPUT, DOWN);	/* MOT_LDO_EN */
+		PIN_SLP(gpd0-6, INPUT, DOWN);	/* NC */
 		PIN_SLP(gpd0-7, PREV, NONE);	/* CAM_TORCH_EN */
 
 		PIN_SLP(gpd1-0, INPUT, DOWN);	/* CAM_CORE_EN */
-		PIN_SLP(gpd1-1, OUT0, DOWN);	/* TOUCH_KEY_EN */
+		PIN_SLP(gpd1-1, OUT1, NONE);	/* TOUCH_KEY_EN */
 		PIN_SLP(gpd1-2, INPUT, DOWN);	/* FG_ERR */
 		PIN_SLP(gpd1-3, PREV, DOWN);	/* NFC FIRMWARE */
 		PIN_SLP(gpd1-4, PREV, NONE);	/* WL_REG_ON */
@@ -152,7 +153,7 @@
 
 		PIN_SLP(gpe0-0, INPUT, DOWN);	/* MAIN_CAM_MCLK */
 		PIN_SLP(gpe0-1, INPUT, DOWN);	/* VT_CAM_MCLK */
-		PIN_SLP(gpe0-2, INPUT, DOWN);	/* TOUCH_KEY_INT */
+		PIN_SLP(gpe0-2, INPUT, NONE);	/* TOUCH_KEY_INT */
 
 		PIN_SLP(gpf0-0, INPUT, DOWN);	/* CAM_I2C_SDA */
 		PIN_SLP(gpf0-1, INPUT, DOWN);	/* CAM_I2C_SCL */
